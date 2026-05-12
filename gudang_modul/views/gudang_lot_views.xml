@@ -1,34 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
 
-    <!-- LIST VIEW -->
-    <record id="view_gudang_lot_list" model="ir.ui.view">
-        <field name="name">gudang.lot.list</field>
-        <field name="model">gudang.lot</field>
-        <field name="arch" type="xml">
-            <list string="Daftar Lot"
-                  decoration-danger="state == 'recall' or is_expired"
-                  decoration-warning="sisa_hari &lt;= 30 and sisa_hari &gt;= 0"
-                  decoration-muted="state == 'habis'">
-                <field name="name"/>
-                <field name="produk_id"/>
-                <field name="satuan"/>
-                <field name="tanggal_produksi" optional="show"/>
-                <field name="tanggal_expired"/>
-                <field name="sisa_hari" string="Sisa Hari"/>
-                <field name="qty_masuk"/>
-                <field name="qty_keluar"/>
-                <field name="qty_sisa"/>
-                <field name="is_expired" widget="boolean_toggle" optional="show"/>
-                <field name="state" widget="badge"
-                       decoration-success="state == 'aktif'"
-                       decoration-warning="state == 'expired'"
-                       decoration-danger="state == 'recall'"
-                       decoration-muted="state == 'habis'"/>
-            </list>
-        </field>
-    </record>
-
     <!-- FORM VIEW -->
     <record id="view_gudang_lot_form" model="ir.ui.view">
         <field name="name">gudang.lot.form</field>
@@ -50,6 +22,20 @@
                            statusbar_visible="aktif,expired,habis"/>
                 </header>
                 <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button class="oe_stat_button" type="object"
+                                name="action_lihat_penerimaan" icon="fa-arrow-down">
+                            <field string="Penerimaan" name="count_penerimaan" widget="statinfo"/>
+                        </button>
+                        <button class="oe_stat_button" type="object"
+                                name="action_lihat_pengeluaran" icon="fa-arrow-up">
+                            <field string="Pengeluaran" name="count_pengeluaran" widget="statinfo"/>
+                        </button>
+                        <button class="oe_stat_button" type="object"
+                                name="action_lihat_trace" icon="fa-search">
+                            <span class="o_stat_text">Lihat Trace</span>
+                        </button>
+                    </div>
                     <!-- Alert expired -->
                     <div class="alert alert-danger" role="alert" invisible="not is_expired">
                         ⚠️ <strong>Lot ini sudah KADALUARSA!</strong>
@@ -115,6 +101,23 @@
                                     <field name="qty_keluar"/>
                                     <field name="satuan"/>
                                     <!-- <field name="pengeluaran_id.state" widget="badge"/> -->
+                                </list>
+                            </field>
+                        </page>
+                        <page string="📋 Riwayat Pergerakan">
+                            <button name="action_generate_riwayat" string="🔄 Perbarui Riwayat"
+                                    type="object" class="btn-secondary mb-3"/>
+                            <field name="riwayat_ids" readonly="1">
+                                <list decoration-success="tipe == 'masuk'"
+                                    decoration-danger="tipe == 'keluar'"
+                                    decoration-info="tipe == 'transfer'">
+                                    <field name="tanggal"/>
+                                    <field name="tipe" widget="badge"/>
+                                    <field name="dokumen_ref"/>
+                                    <field name="keterangan"/>
+                                    <field name="lokasi_id"/>
+                                    <field name="qty"/>
+                                    <field name="saldo" string="Saldo"/>
                                 </list>
                             </field>
                         </page>

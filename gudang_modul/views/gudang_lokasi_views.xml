@@ -33,12 +33,28 @@
                         </group>
                     </group>
                     <field name="keterangan"/>
-                    <field name="child_ids" string="Sub-Lokasi">
-                        <list>
+                    <field name="child_ids" string="Sub-Lokasi" context="{'default_parent_id': id}">
+                        <list editable="bottom">
                             <field name="name"/>
                             <field name="tipe_lokasi"/>
                             <field name="active"/>
                         </list>
+                        <form string="Sub-Lokasi">
+                            <sheet>
+                                <group>
+                                    <group>
+                                        <field name="name"/>
+                                        <field name="tipe_lokasi"/>
+                                        <field name="active"/>
+                                    </group>
+                                    <group>
+                                        <field name="parent_id" readonly="1"/>
+                                        <field name="complete_name" readonly="1"/>
+                                    </group>
+                                </group>
+                                <field name="keterangan"/>
+                            </sheet>
+                        </form>
                     </field>
                 </sheet>
             </form>

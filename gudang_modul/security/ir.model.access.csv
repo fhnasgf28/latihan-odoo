@@ -19,3 +19,6 @@ access_gudang_opname_line_user,gudang.opname.line user,model_gudang_opname_line,
 access_gudang_opname_line_manager,gudang.opname.line manager,model_gudang_opname_line,group_gudang_manager,1,1,1,1
 access_gudang_lot_user,gudang.lot user,model_gudang_lot,group_gudang_user,1,1,1,0
 access_gudang_lot_manager,gudang.lot manager,model_gudang_lot,group_gudang_manager,1,1,1,1
+access_gudang_lot_riwayat_user,gudang.lot.riwayat user,model_gudang_lot_riwayat,,1,0,0,0
+access_gudang_lot_riwayat_manager,gudang.lot.riwayat manager,model_gudang_lot_riwayat,,1,1,1,1
+access_wizard_trace_lot,wizard.trace.lot,model_wizard_trace_lot,,1,1,1,1
