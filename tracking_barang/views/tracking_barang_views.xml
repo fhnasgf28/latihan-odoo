@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- List View -->
+        <record id="tracking_barang_list_view" model="ir.ui.view">
+            <field name="name">Tracking Barang List</field>
+            <field name="model">tracking.barang</field>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="nomor_tracking" />
+                    <field name="nama_barang" />
+                    <field name="nama_pembeli" />
+                    <field name="platform" />
+                    <field name="status" />
+                    <field name="tanggal_order" />
+                    <field name="total_harga" sum="Total"/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- Form View -->
+        <record id="tracking_barang_form_view" model="ir.ui.view">
+            <field name="name">Tracking Barang Form</field>
+            <field name="model">tracking.barang</field>
+            <field name="arch" type="xml">
+                <form>
+                    <header>
+                        <button name="action_disiapkan" type="object" string="Disiapkan" class="btn-primary" states="pending" />
+                        <button name="action_dikirim" type="object" string="Dikirim" class="btn-primary" states="disiapkan" />
+                        <button name="action_dalam_perjalanan" type="object" string="Dalam Perjalanan" class="btn-info" states="dikirim" />
+                        <button name="action_tiba" type="object" string="Tiba" class="btn-info" states="dalam_perjalanan" />
+                        <button name="action_diterima" type="object" string="Diterima" class="btn-success" states="tiba" />
+                        <button name="action_reset_ke_pending" type="object" string="Reset" />
+                        <field name="status" widget="statusbar" />
+                    </header>
+                    <sheet>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="nomor_tracking" readonly="True" />
+                            </h1>
+                        </div>
+                        <group>
+                            <group string="Informasi Barang">
+                                <field name="nama_barang" />
+                                <field name="deskripsi" />
+                                <field name="jumlah" />
+                                <field name="harga_satuan" />
+                                <field name="total_harga" />
+                            </group>
+                            <group string="Informasi Penjual">
+                                <field name="nama_penjual" />
+                                <field name="kontak_penjual" />
+                                <field name="platform" />
+                            </group>
+                        </group>
+                        <group>
+                            <group string="Informasi Pembeli & Pengiriman">
+                                <field name="nama_pembeli" />
+                                <field name="alamat_pengiriman" />
+                                <field name="kurir" />
+                                <field name="nomor_resi" />
+                            </group>
+                            <group string="Timeline">
+                                <field name="tanggal_order" />
+                                <field name="tanggal_disiapkan" readonly="True" />
+                                <field name="tanggal_dikirim" readonly="True" />
+                                <field name="tanggal_tiba" readonly="True" />
+                                <field name="tanggal_diterima" readonly="True" />
+                            </group>
+                        </group>
+                        <group string="Catatan">
+                            <field name="catatan" nolabel="1" colspan="2" />
+                        </group>
+                        <group>
+                            <field name="user_id" readonly="True" />
+                            <field name="create_date" readonly="True" />
+                            <field name="write_date" readonly="True" />
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- Search View -->
+        <record id="tracking_barang_search_view" model="ir.ui.view">
+            <field name="name">Tracking Barang Search</field>
+            <field name="model">tracking.barang</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="nomor_tracking" />
+                    <field name="nama_barang" />
+                    <field name="nama_pembeli" />
+                    <field name="nomor_resi" />
+                    <separator />
+                    <filter name="pending" string="Pending" domain="[('status', '=', 'pending')]" />
+                    <filter name="disiapkan" string="Disiapkan" domain="[('status', '=', 'disiapkan')]" />
+                    <filter name="dikirim" string="Dikirim" domain="[('status', '=', 'dikirim')]" />
+                    <filter name="dalam_perjalanan" string="Dalam Perjalanan" domain="[('status', '=', 'dalam_perjalanan')]" />
+                    <filter name="tiba" string="Tiba" domain="[('status', '=', 'tiba')]" />
+                    <filter name="diterima" string="Diterima" domain="[('status', '=', 'diterima')]" />
+                    <separator />
+                    <filter name="today" string="Hari Ini" domain="[('tanggal_order', '>=', context_today().strftime('%Y-%m-%d 00:00:00')), ('tanggal_order', '&lt;', context_today().strftime('%Y-%m-%d 23:59:59'))]" />
+                    <group expand="1" string="Group By">
+                        <filter name="group_by_status" string="Status" context="{'group_by':'status'}" />
+                        <filter name="group_by_platform" string="Platform" context="{'group_by':'platform'}" />
+                        <filter name="group_by_kurir" string="Kurir" context="{'group_by':'kurir'}" />
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <!-- Action -->
+        <record id="action_tracking_barang_list" model="ir.actions.act_window">
+            <field name="name">Daftar Tracking Barang</field>
+            <field name="res_model">tracking.barang</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>
+            <field name="search_view_id" ref="tracking_barang_search_view" />
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Belum ada tracking barang. Klik tombol Buat untuk membuat yang baru.
+                </p>
+            </field>
+        </record>
+
+        <record id="action_tracking_barang_create" model="ir.actions.act_window">
+            <field name="name">Buat Tracking Barang Baru</field>
+            <field name="res_model">tracking.barang</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">form</field>
+            <field name="target">current</field>
+        </record>
+    </data>
+</odoo>

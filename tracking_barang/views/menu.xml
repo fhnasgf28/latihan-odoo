@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <menuitem id="tracking_barang_menu_root" name="Tracking Barang" web_icon="tracking_barang,static/description/icon.png" sequence="10"/>
+        
+        <menuitem id="tracking_barang_menu" name="Tracking Barang" parent="tracking_barang_menu_root" sequence="1"/>
+        
+        <menuitem id="tracking_barang_list_menu" name="Daftar Tracking" parent="tracking_barang_menu" action="action_tracking_barang_list" sequence="1"/>
+        
+        <menuitem id="tracking_barang_create_menu" name="Buat Tracking Baru" parent="tracking_barang_menu" action="action_tracking_barang_create" sequence="2"/>
+    </data>
+</odoo>

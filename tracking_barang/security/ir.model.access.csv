@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_tracking_barang_user,access_tracking_barang_user,model_tracking_barang,,1,1,1,0
+access_tracking_barang_manager,access_tracking_barang_manager,model_tracking_barang,base.group_erp_manager,1,1,1,1
